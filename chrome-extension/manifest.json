@@ -1,0 +1,60 @@
+{
+  "manifest_version": 3,
+  "name": "Lindio",
+  "version": "1.0.0",
+  "description": "Lindio AI 电台 — 随时随地控制你的 AI DJ",
+
+  "icons": {
+    "16":  "icons/icon16.png",
+    "48":  "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_icon": {
+      "16":  "icons/icon16.png",
+      "48":  "icons/icon48.png",
+      "128": "icons/icon128.png"
+    },
+    "default_title": "Lindio"
+  },
+
+  "side_panel": {
+    "default_path": "sidepanel/sidepanel.html"
+  },
+
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content/content.js"],
+      "css": ["content/content.css"],
+      "run_at": "document_idle"
+    }
+  ],
+
+  "permissions": [
+    "storage",
+    "sidePanel",
+    "activeTab",
+    "scripting",
+    "offscreen"
+  ],
+
+  "host_permissions": [
+    "http://localhost:3456/*",
+    "ws://localhost:3456/*"
+  ],
+
+  "web_accessible_resources": [
+    {
+      "resources": ["icons/*", "offscreen.html"],
+      "matches": ["<all_urls>"]
+    }
+  ]
+}

@@ -1,0 +1,179 @@
+/* content.css — 悬浮播放控制条样式 */
+
+#lindio-float-bar {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 2147483647; /* 最高层级 */
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  background: rgba(15, 15, 19, 0.95);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(124, 106, 247, 0.3);
+  border-radius: 40px;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255,255,255,0.05);
+  color: #e8e8f0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-size: 12px;
+  transition: opacity 0.2s, transform 0.2s;
+  user-select: none;
+  min-width: 240px;
+  max-width: 340px;
+}
+
+#lindio-float-bar:hover {
+  border-color: rgba(124, 106, 247, 0.6);
+  box-shadow: 0 6px 32px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255,255,255,0.08);
+}
+
+#lindio-float-bar.lindio-disconnected {
+  opacity: 0.6;
+  border-color: rgba(248, 113, 113, 0.3);
+}
+
+/* 拖动手柄 */
+.lindio-drag-handle {
+  color: #5a5a72;
+  cursor: grab;
+  font-size: 14px;
+  padding: 0 2px;
+  flex-shrink: 0;
+  line-height: 1;
+}
+
+.lindio-drag-handle:active {
+  cursor: grabbing;
+}
+
+/* 专辑封面 */
+.lindio-art {
+  width: 32px;
+  height: 32px;
+  border-radius: 6px;
+  background: #22222e;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+.lindio-art.spinning {
+  animation: lindio-spin 8s linear infinite;
+}
+
+@keyframes lindio-spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+/* 歌曲信息 */
+.lindio-info {
+  flex: 1;
+  overflow: hidden;
+  min-width: 0;
+}
+
+.lindio-title {
+  font-size: 12px;
+  font-weight: 600;
+  color: #e8e8f0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  line-height: 1.3;
+}
+
+.lindio-artist {
+  font-size: 10px;
+  color: #9090a8;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  line-height: 1.3;
+  margin-top: 1px;
+}
+
+/* 控制按钮 */
+.lindio-controls {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.lindio-btn {
+  background: none;
+  border: none;
+  color: #9090a8;
+  cursor: pointer;
+  font-size: 14px;
+  padding: 4px 6px;
+  border-radius: 6px;
+  transition: color 0.15s, background 0.15s;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.lindio-btn:hover {
+  color: #e8e8f0;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.lindio-play {
+  width: 28px;
+  height: 28px;
+  background: #7c6af7;
+  color: #fff;
+  border-radius: 50%;
+  font-size: 12px;
+}
+
+.lindio-play:hover {
+  background: #a78bfa;
+  color: #fff;
+}
+
+.lindio-play.playing {
+  background: #a78bfa;
+}
+
+/* 展开按钮 */
+.lindio-expand {
+  font-size: 16px;
+  flex-shrink: 0;
+  padding: 4px;
+}
+
+/* DJ 状态提示 */
+.lindio-status {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  right: 0;
+  background: rgba(15, 15, 19, 0.95);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(124, 106, 247, 0.3);
+  border-radius: 10px;
+  padding: 8px 12px;
+  font-size: 12px;
+  color: #a78bfa;
+  max-width: 260px;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  word-break: break-word;
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity 0.2s, transform 0.2s;
+  pointer-events: none;
+}
+
+.lindio-status.visible {
+  opacity: 1;
+  transform: translateY(0);
+}

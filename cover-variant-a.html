@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lindio Cover - Variant A</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #1a1a2e;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 20px;
+      font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Noto Sans SC', sans-serif;
+    }
+
+    h1 {
+      color: #e8e8f0;
+      margin-bottom: 10px;
+      font-weight: 600;
+      font-size: 24px;
+    }
+
+    p {
+      color: #8888a0;
+      margin-bottom: 30px;
+      font-size: 14px;
+    }
+
+    .canvas-container {
+      background: #0a0a0f;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+    }
+
+    canvas {
+      display: block;
+      max-width: 100%;
+      height: auto;
+    }
+
+    .download-btn {
+      margin-top: 30px;
+      padding: 14px 32px;
+      background: linear-gradient(135deg, #7c6ff7 0%, #5a4fe0 100%);
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s;
+      box-shadow: 0 4px 20px rgba(124, 111, 247, 0.4);
+    }
+
+    .download-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 30px rgba(124, 111, 247, 0.6);
+    }
+  </style>
+</head>
+<body>
+  <h1>Lindio 封面 - 渐变光晕方案</h1>
+  <p>尺寸：1920 × 1080 | 比例：16:9</p>
+
+  <div class="canvas-container">
+    <canvas id="coverCanvas" width="1920" height="1080"></canvas>
+  </div>
+
+  <button class="download-btn" onclick="downloadCover()">下载封面图 (PNG)</button>
+
+  <script>
+    const colors = {
+      bg: '#0a0a0f',
+      accent: '#7c6ff7',
+      accentLight: '#9d8bff',
+      accentDark: '#5a4fe0',
+      text: '#e8e8f0',
+      textDim: '#8888a0',
+    };
+
+    function drawCover() {
+      const canvas = document.getElementById('coverCanvas');
+      const ctx = canvas.getContext('2d');
+      const w = canvas.width;
+      const h = canvas.height;
+
+      // 背景
+      ctx.fillStyle = colors.bg;
+      ctx.fillRect(0, 0, w, h);
+
+      // 多个渐变光晕
+      const gradients = [
+        { x: w*0.3, y: h*0.4, r: h*0.35, color: 'rgba(124, 111, 247, 0.25)' },
+        { x: w*0.7, y: h*0.6, r: h*0.3, color: 'rgba(90, 79, 224, 0.2)' },
+        { x: w*0.5, y: h*0.3, r: h*0.4, color: 'rgba(157, 139, 255, 0.18)' },
+        { x: w*0.2, y: h*0.7, r: h*0.25, color: 'rgba(124, 111, 247, 0.15)' },
+        { x: w*0.8, y: h*0.3, r: h*0.28, color: 'rgba(157, 139, 255, 0.12)' },
+      ];
+
+      gradients.forEach(g => {
+        const gradient = ctx.createRadialGradient(g.x, g.y, 0, g.x, g.y, g.r);
+        gradient.addColorStop(0, g.color);
+        gradient.addColorStop(1, 'rgba(124, 111, 247, 0)');
+        ctx.fillStyle = gradient;
+        ctx.fillRect(0, 0, w, h);
+      });
+
+      // 中心 Logo 区域
+      const centerX = w / 2;
+      const centerY = h / 2 - 40;
+
+      // Logo 外发光
+      for (let i = 0; i < 3; i++) {
+        const glowGradient = ctx.createRadialGradient(
+          centerX, centerY, 0,
+          centerX, centerY, 80 + i * 30
+        );
+        glowGradient.addColorStop(0, `rgba(124, 111, 247, ${0.3 - i * 0.08})`);
+        glowGradient.addColorStop(1, 'rgba(124, 111, 247, 0)');
+        ctx.fillStyle = glowGradient;
+        ctx.fillRect(0, 0, w, h);
+      }
+
+      // Logo 圆环
+      ctx.beginPath();
+      ctx.arc(centerX, centerY, 60, 0, Math.PI * 2);
+      const logoGradient = ctx.createRadialGradient(centerX-20, centerY-20, 0, centerX, centerY, 60);
+      logoGradient.addColorStop(0, colors.accentLight);
+      logoGradient.addColorStop(1, colors.accentDark);
+      ctx.fillStyle = logoGradient;
+      ctx.fill();
+
+      // 音符图标
+      ctx.fillStyle = '#fff';
+      ctx.font = 'bold 50px Arial';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.shadowColor = 'rgba(124, 111, 247, 0.8)';
+      ctx.shadowBlur = 20;
+      ctx.fillText('♪', centerX, centerY);
+      ctx.shadowBlur = 0;
+
+      // 主标题
+      ctx.fillStyle = colors.text;
+      ctx.font = 'bold 64px -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans SC"';
+      ctx.textAlign = 'center';
+      ctx.fillText('Lindio', centerX, centerY + 140);
+
+      // 副标题
+      ctx.fillStyle = colors.textDim;
+      ctx.font = '28px -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans SC"';
+      ctx.textAlign = 'center';
+      ctx.fillText('个人 AI 电台', centerX, centerY + 190);
+
+      // 底部标语
+      ctx.fillStyle = colors.textDim;
+      ctx.font = '22px -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans SC"';
+      ctx.textAlign = 'center';
+      ctx.fillText('懂音乐，更懂你', centerX, h - 100);
+    }
+
+    function downloadCover() {
+      const canvas = document.getElementById('coverCanvas');
+      const link = document.createElement('a');
+      link.download = 'lindio-cover-variant-a-1920x1080.png';
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+    }
+
+    window.onload = drawCover;
+  </script>
+</body>
+</html>

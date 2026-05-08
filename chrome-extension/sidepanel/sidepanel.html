@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lindio</title>
+  <link rel="stylesheet" href="sidepanel.css">
+</head>
+<body>
+  <!-- 顶部状态栏 -->
+  <header class="header">
+    <div class="brand">
+      <span class="brand-icon">📻</span>
+      <span class="brand-name">Lindio</span>
+    </div>
+    <div class="header-right">
+      <span id="statusDot" class="status-dot" title="未连接"></span>
+      <span id="statusText" class="status-text">未连接</span>
+    </div>
+  </header>
+
+  <!-- 导航 Tab -->
+  <nav class="nav-tabs">
+    <button class="nav-btn active" data-view="radio">电台</button>
+    <button class="nav-btn" data-view="chat">对话</button>
+    <button class="nav-btn" data-view="queue">队列</button>
+    <button class="nav-btn" data-view="settings">设置</button>
+  </nav>
+
+  <!-- ── 电台视图 ── -->
+  <div class="view active" id="view-radio">
+    <!-- 专辑封面 -->
+    <div class="album-section">
+      <div class="album-art" id="albumArt">♪</div>
+    </div>
+
+    <!-- 歌曲信息 -->
+    <div class="track-section">
+      <div class="track-title" id="trackTitle">未在播放</div>
+      <div class="track-artist" id="trackArtist">—</div>
+    </div>
+
+    <!-- 进度条 -->
+    <div class="progress-bar">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+
+    <!-- 播放控制 -->
+    <div class="player-controls">
+      <button class="ctrl-btn" id="btnPrev" title="重播">⏮</button>
+      <button class="ctrl-btn ctrl-play" id="btnPlay" title="播放/暂停">▶</button>
+      <button class="ctrl-btn" id="btnNext" title="下一首">⏭</button>
+    </div>
+
+    <!-- DJ 气泡 -->
+    <div class="dj-bubble" id="djBubble" style="display:none">
+      <span class="dj-avatar">🎙</span>
+      <div class="dj-content">
+        <div class="dj-label">DJ 说</div>
+        <div class="dj-text" id="djText"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── 对话视图 ── -->
+  <div class="view" id="view-chat">
+    <div class="chat-messages" id="chatMessages">
+      <div class="chat-msg system">连接到 Lindio 服务后开始对话...</div>
+    </div>
+    <form class="chat-form" id="chatForm">
+      <input
+        type="text"
+        id="chatInput"
+        class="chat-input"
+        placeholder="和 DJ 说点什么..."
+        autocomplete="off"
+      >
+      <button type="submit" id="sendBtn" class="send-btn">发送</button>
+    </form>
+  </div>
+
+  <!-- ── 队列视图 ── -->
+  <div class="view" id="view-queue">
+    <div class="queue-header">
+      <span>播放队列</span>
+      <span id="queueCount" class="queue-count">0 首</span>
+    </div>
+    <ul class="queue-list" id="queueList">
+      <li class="queue-empty">队列为空</li>
+    </ul>
+  </div>
+
+  <!-- ── 设置视图 ── -->
+  <div class="view" id="view-settings">
+    <div class="settings-section">
+      <div class="settings-title">服务器设置</div>
+      <div class="settings-row">
+        <label for="serverAddr">服务器地址</label>
+        <input
+          type="text"
+          id="serverAddr"
+          class="settings-input"
+          placeholder="localhost:3456"
+          value="localhost:3456"
+        >
+      </div>
+      <button id="btnConnect" class="btn-primary">重新连接</button>
+    </div>
+
+    <div class="settings-section">
+      <div class="settings-title">播放设置</div>
+      <div class="settings-row">
+        <label for="autoRadio">无限电台模式</label>
+        <label class="toggle">
+          <input type="checkbox" id="autoRadio" checked>
+          <span class="toggle-slider"></span>
+        </label>
+      </div>
+    </div>
+
+    <div class="settings-section">
+      <div class="settings-title">关于</div>
+      <div class="settings-info">
+        <div>Lindio Chrome 插件 v1.0.0</div>
+        <div class="settings-info-sub">AI 驱动的个人电台</div>
+      </div>
+    </div>
+  </div>
+
+  <script src="sidepanel.js"></script>
+</body>
+</html>
